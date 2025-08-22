@@ -2,7 +2,7 @@ const formCard = document.getElementById("form-card");
 const fNameInput = document.getElementById("first-name");
 const lNameInput = document.getElementById("last-name");
 const emailInput = document.getElementById("email");
-const enquiryInput = document.getElementById("enquiry");
+// const enquiryInput = document.getElementById("enquiry");
 const messageInput = document.getElementById("message");
 const consentInput = document.getElementById("consent");
 const msgCard = document.querySelector('.card__success_message');
@@ -89,6 +89,8 @@ const handleSubmit = (e) => {
 
 };
 
+
+
 const toggleError = function () {
     console.log(this.dataset.error);
     const dataError = this.dataset.error
@@ -99,6 +101,34 @@ const toggleError = function () {
     document.getElementById(dataError).classList.remove('error-active');
 }
 
+const keepGreenBg = function () {
+    if (document.querySelector('#general-enquiry:checked')) {
+        document.querySelector('.card__general_enquiry').style.border = '1px solid hsl(169, 82%, 27%)';
+        document.querySelector('.card__general_enquiry').style.boxShadow = 'inset 0 0 0 0.2px var(--green-600)';
+        document.querySelector('.card__general_enquiry').style.backgroundColor = 'hsl(148, 38%, 91%)';
+    } else {
+        document.querySelector('.card__general_enquiry').style.border = '';
+        document.querySelector('.card__general_enquiry').style.boxShadow = '';
+        document.querySelector('.card__general_enquiry').style.backgroundColor = '';
+    }
+
+    if (document.querySelector('#support-request:checked')) {
+        document.querySelector('.card__support_request').style.border = '1px solid hsl(169, 82%, 27%)';
+        document.querySelector('.card__support_request').style.boxShadow = 'inset 0 0 0 0.2px var(--green-600)';
+        document.querySelector('.card__support_request').style.backgroundColor = 'hsl(148, 38%, 91%)';
+    } else {
+        document.querySelector('.card__support_request').style.border = '';
+        document.querySelector('.card__support_request').style.boxShadow = '';
+        document.querySelector('.card__support_request').style.backgroundColor = '';
+    }
+}
+
+keepGreenBg();
+
+document.querySelectorAll('input[name="enquiry"]').forEach((input) => {
+    input.addEventListener('change', keepGreenBg);
+});
+
 
 
 formCard.addEventListener("submit", handleSubmit);
@@ -106,3 +136,5 @@ formCard.addEventListener("submit", handleSubmit);
 document.querySelectorAll('input, textarea').forEach((item) => {
     item.addEventListener('input', toggleError);
 });
+
+
