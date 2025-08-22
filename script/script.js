@@ -5,9 +5,9 @@ const emailInput = document.getElementById("email");
 // const enquiryInput = document.getElementById("enquiry");
 const messageInput = document.getElementById("message");
 const consentInput = document.getElementById("consent");
-const msgCard = document.querySelector('.card__success_message');
-const input = document.querySelectorAll('input');
-const textarea = document.querySelector('textarea');
+// const msgCard = document.querySelector('.card__success_message');
+// const input = document.querySelectorAll('input');
+// const textarea = document.querySelector('textarea');
 
 
 let data;
