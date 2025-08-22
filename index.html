@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/styles.css">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Contact form</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+<main>
+  <section class="section">
+    <div class="section-wrapper">
+      <div class="card">
+        <form action="" id="form-card" novalidate>
+          <h1 class="card__title">Contact Us</h1>
+          <div class="card__names">
+            <div class="card__first_name">
+              <label for="first-name">First Name <span class="asterisk">*</span></label>
+              <input type="text" id="first-name" name="first_name" autocomplete="first-name" aria-describedby="first-name-error first-name-instructions" data-error="first-name-error" required>
+              <span id="first-name-error" class="error-message error-message1">This field is required</span>
+              <p id="first-name-instructions">Enter first name</p>
+            </div>
+            <div class="card__last_name">
+              <label for="last-name">Last Name <span class="asterisk">*</span></label>
+              <input type="text" id="last-name" name="last_name" autocomplete="last-name" aria-describedby="last-name-error last-name-instructions" data-error="last-name-error" required>
+              <span id="last-name-error" class="error-message error-message2">This field is required</span>
+              <p id="last-name-instructions">Enter last name</p>
+            </div>
+          </div>
+          <div class="card__email_address">
+            <label for="email">Email Address <span class="asterisk">*</span></label>
+            <input type="text" id="email" name="email" autocomplete="email" aria-describedby="email-error email-instructions" data-error="email-error" required>
+            <span id="email-error" class="error-message error-message3">Please enter a valid email address</span>
+            <p id="email-instructions">Enter email address</p>
+          </div>
+          <div class="card__query_type">
+            <fieldset>
+              <legend>Query Type <span class="asterisk">*</span></legend>
+              <div class="card__enquiries">
+                <div class="card__general_enquiry">
+                  <input type="radio" id="general-enquiry" name="enquiry" aria-describedby="enquiry-instructions enquiry-error" data-error="enquiry-error" required>
+                  <label for="general-enquiry">General Enquiry</span></label>
+                  <p id="enquiry-instructions">Choose enquiry type</p>
+                </div>
+                <div class="card__support_request">
+                  <input type="radio" id="support-request" name="enquiry" aria-describedby="enquiry-instructions enquiry-error" data-error="enquiry-error" required>
+                  <label for="support-request">Support Request</label>
+                  <p id="enquiry-instructions">Choose enquiry type</p>
+                </div>
+              </div>
+              <span id="enquiry-error" class="error-message error-message4">Please select a query type</span>
+            </fieldset>
+          </div>
+          <div class="card__message">
+            <label for="message">Message <span class="asterisk">*</span></label>
+            <textarea id="message" name="message" aria-describedby="message-error message-instructions" data-error="message-error" required></textarea>
+            <span id="message-error" class="error-message error-message5">This field is required</span>
+            <p id="message-instructions">Enter message</p>
+          </div>
+          <div class="card__consent">
+            <div class="card__consent-wrap">
+              <input type="checkbox" id="consent" name="consent" aria-describedby="consent-error consent-instructions" data-error="consent-error" required>
+              <label for="consent">I consent to being contacted by the team<span class="asterisk">*</span></label>
+            </div>
+            <span id="consent-error" class="error-message error-message6">To submit this form, please consent to being contacted</span>
+            <p id="consent-instructions">Choose consent</p>
+          </div>
+          <button type="submit" class="card__submit_button">Submit</button>
+
+
+          <div class="card__success_message">
+            <div class="card__success_message_wrap">
+              <img src="./assets/images/icon-success-check.svg" alt="icon-success-check">
+              <h2>Message Sent!</h2>
+            </div>
+            <p>Thanks for completing the form. We'll be in touch soon!</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+
+
+  <!-- Contact Us
+
+  First Name
+  This field is required
+
+  Last Name
+  This field is required
+
+  Email Address
+  Please enter a valid email address
+  This field is required
+
+  Query Type
+  General Enquiry
+  Support Request
+  Please select a query type
+
+  Message
+  This field is required
+
+  I consent to being contacted by the team
+  To submit this form, please consent to being contacted
+
+  Submit
+
+  Message Sent!
+  Thanks for completing the form. We'll be in touch soon! -->
+  
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+  
+  <script src="./script/script.js"></script>
+</body>
+</html>

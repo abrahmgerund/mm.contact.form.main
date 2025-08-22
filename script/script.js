@@ -1,0 +1,108 @@
+const formCard = document.getElementById("form-card");
+const fNameInput = document.getElementById("first-name");
+const lNameInput = document.getElementById("last-name");
+const emailInput = document.getElementById("email");
+const enquiryInput = document.getElementById("enquiry");
+const messageInput = document.getElementById("message");
+const consentInput = document.getElementById("consent");
+const msgCard = document.querySelector('.card__success_message');
+const input = document.querySelectorAll('input');
+const textarea = document.querySelector('textarea');
+
+
+let data;
+
+const handleSubmit = (e) => {
+    e.preventDefault(e);
+    
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    
+    console.log(data);
+
+    if (
+        /^[a-zA-Z\s]+$/.test(data.first_name) &&
+        /^[a-zA-Z\s]+$/.test(data.last_name) &&
+        /^\S+@\S+\.\S+$/.test(data.email) &&
+        data.enquiry === 'on' &&
+        data.message.trim() !== '' &&
+        data.consent === 'on'
+    ) {
+        document.querySelector('.card__success_message').classList.toggle('card__success_message-toggled');
+    }
+
+    if (!/^[a-zA-Z\s]+$/.test(data.first_name)) {
+        fNameInput.setAttribute('aria-invalid', 'true');
+        document.querySelector('#first-name-error').classList.add('error-active');
+        fNameInput.classList.add('error-active');
+    } else {
+        fNameInput.toggleAttribute("aria-invalid", false);
+        document.querySelector('#first-name-error').classList.remove('error-active');
+        fNameInput.classList.remove('error-active');
+    }
+
+    if (!/^[a-zA-Z\s]+$/.test(data.last_name)) {
+        lNameInput.setAttribute('aria-invalid', 'true');
+        document.querySelector('#last-name-error').classList.add('error-active');
+        lNameInput.classList.add('error-active');
+    } else {
+        lNameInput.toggleAttribute("aria-invalid", false);
+        document.querySelector('#last-name-error').classList.remove('error-active');
+        lNameInput.classList.remove('error-active');
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(data.email)) {
+        emailInput.setAttribute('aria-invalid', 'true');
+        document.querySelector('#email-error').classList.add('error-active');
+        emailInput.classList.add('error-active');
+    } else {
+        emailInput.toggleAttribute("aria-invalid", false);
+        document.querySelector('#email-error').classList.remove('error-active');
+        emailInput.classList.remove('error-active');
+    }
+
+    if (data.enquiry !== 'on') {
+        document.querySelector('fieldset').setAttribute('aria-invalid', 'true');
+        document.querySelector('#enquiry-error').classList.add('error-active');
+    } else {
+        document.querySelector('fieldset').toggleAttribute("aria-invalid", false);
+        document.querySelector('#enquiry-error').classList.remove('error-active');
+    }
+
+    if (data.message.trim() === '') {
+        messageInput.setAttribute('aria-invalid', 'true');
+        document.querySelector('#message-error').classList.add('error-active');
+        messageInput.classList.add('error-active');
+    } else {
+        messageInput.toggleAttribute("aria-invalid", false);
+        document.querySelector('#message-error').classList.remove('error-active');
+        messageInput.classList.remove('error-active');
+    }
+
+    if (data.consent !== 'on') {
+        consentInput.setAttribute('aria-invalid', 'true');
+        document.querySelector('#consent-error').classList.add('error-active');
+    } else {
+        consentInput.toggleAttribute("aria-invalid", false);
+        document.querySelector('#consent-error').classList.remove('error-active');
+    }
+
+};
+
+const toggleError = function () {
+    console.log(this.dataset.error);
+    const dataError = this.dataset.error
+
+    this.toggleAttribute("aria-invalid", false);
+    this.classList.remove('error-active');
+
+    document.getElementById(dataError).classList.remove('error-active');
+}
+
+
+
+formCard.addEventListener("submit", handleSubmit);
+
+document.querySelectorAll('input, textarea').forEach((item) => {
+    item.addEventListener('input', toggleError);
+});
