@@ -20,7 +20,7 @@
 </head>
 <body>
 <main>
-  <section class="section">
+  <section class="section" role="contact-form-card">
     <div class="section-wrapper">
       <div class="card">
         <form action="" id="form-card" novalidate>
@@ -28,64 +28,60 @@
           <div class="card__names">
             <div class="card__first_name">
               <label for="first-name">First Name <span class="asterisk">*</span></label>
-              <input type="text" id="first-name" name="first_name" autocomplete="given-name" aria-describedby="first-name-error first-name-instructions" data-error="first-name-error" required>
-              <span id="first-name-error" class="error-message error-message1">This field is required</span>
-              <p id="first-name-instructions">Enter first name</p>
+              <input type="text" id="first-name" name="first_name" autocomplete="given-name" data-error="first-name-error" required>
+              <span id="first-name-error" class="error-message error-message1" role="alert">This field is required</span>
             </div>
             <div class="card__last_name">
               <label for="last-name">Last Name <span class="asterisk">*</span></label>
-              <input type="text" id="last-name" name="last_name" autocomplete="family-name" aria-describedby="last-name-error last-name-instructions" data-error="last-name-error" required>
-              <span id="last-name-error" class="error-message error-message2">This field is required</span>
-              <p id="last-name-instructions">Enter last name</p>
+              <input type="text" id="last-name" name="last_name" autocomplete="family-name" data-error="last-name-error" required>
+              <span id="last-name-error" class="error-message error-message2" role="alert">This field is required</span>
             </div>
           </div>
           <div class="card__email_address">
             <label for="email">Email Address <span class="asterisk">*</span></label>
-            <input type="text" id="email" name="email" autocomplete="email" aria-describedby="email-error email-instructions" data-error="email-error" required>
-            <span id="email-error" class="error-message error-message3">Please enter a valid email address</span>
-            <p id="email-instructions">Enter email address</p>
+            <input type="text" id="email" name="email" autocomplete="email" data-error="email-error" required>
+            <span id="email-error" class="error-message error-message3" role="alert">Please enter a valid email address</span>
           </div>
           <div class="card__query_type">
             <fieldset>
               <legend>Query Type <span class="asterisk">*</span></legend>
               <div class="card__enquiries">
                 <div class="card__general_enquiry">
-                  <input type="radio" id="general-enquiry" name="enquiry" aria-describedby="enquiry-instructions enquiry-error" data-error="enquiry-error" required>
+                  <input type="radio" id="general-enquiry" name="enquiry" aria-describedby="enquiry-instructions" data-error="enquiry-error" required>
                   <label for="general-enquiry">General Enquiry</span></label>
-                  <p id="enquiry-instructions">Choose enquiry type</p>
                 </div>
                 <div class="card__support_request">
-                  <input type="radio" id="support-request" name="enquiry" aria-describedby="enquiry-instructions enquiry-error" data-error="enquiry-error" required>
+                  <input type="radio" id="support-request" name="enquiry" aria-describedby="enquiry-instructions" data-error="enquiry-error" required>
                   <label for="support-request">Support Request</label>
-                  <p id="enquiry-instructions">Choose enquiry type</p>
                 </div>
               </div>
-              <span id="enquiry-error" class="error-message error-message4">Please select a query type</span>
+              <span id="enquiry-error" class="error-message error-message4" role="alert">Please select a query type</span>
+              <span class="sr-only" id="enquiry-instructions">Choose enquiry type</span>
             </fieldset>
           </div>
           <div class="card__message">
             <label for="message">Message <span class="asterisk">*</span></label>
-            <textarea id="message" name="message" aria-describedby="message-error message-instructions" data-error="message-error" required></textarea>
-            <span id="message-error" class="error-message error-message5">This field is required</span>
-            <p id="message-instructions">Enter message</p>
+            <textarea id="message" name="message" aria-describedby="message-instructions" data-error="message-error" required></textarea>
+            <span id="message-error" class="error-message error-message5" role="alert">This field is required</span>
+            <span class="sr-only" id="message-instructions">Enter message</span>
           </div>
           <div class="card__consent">
             <div class="card__consent-wrap">
-              <input type="checkbox" id="consent" name="consent" aria-describedby="consent-error consent-instructions" data-error="consent-error" required>
+              <input type="checkbox" id="consent" name="consent" aria-describedby="consent-instructions" data-error="consent-error" required>
               <label for="consent">I consent to being contacted by the team<span class="asterisk">*</span></label>
             </div>
-            <span id="consent-error" class="error-message error-message6">To submit this form, please consent to being contacted</span>
-            <p id="consent-instructions">Choose consent</p>
+            <span id="consent-error" class="error-message error-message6" role="alert">To submit this form, please consent to being contacted</span>
+            <span class="sr-only" id="consent-instructions">Choose consent</span>
           </div>
           <button type="submit" class="card__submit_button">Submit</button>
 
 
-          <div class="card__success_message">
+          <div class="card__success_message" id="status" role="status">
             <div class="card__success_message_wrap">
-              <img src="./assets/images/icon-success-check.svg" alt="icon-success-check">
+              <img src="./assets/images/icon-success-check.svg" alt="icon-success-check" aria-hidden="true">
               <h2>Message Sent!</h2>
             </div>
-            <p>Thanks for completing the form. We'll be in touch soon!</p>
+            <p></p>
           </div>
         </form>
       </div>

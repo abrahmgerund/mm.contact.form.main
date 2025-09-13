@@ -29,59 +29,98 @@ const handleSubmit = (e) => {
         data.consent === 'on'
     ) {
         document.querySelector('.card__success_message').classList.toggle('card__success_message-toggled');
+
+        document.querySelector('.card__success_message p').textContent = '';
+        document.querySelector('.card__success_message p').textContent = `Thanks for completing the form. We'll be in touch soon!`;
     }
+
 
     if (!/^[a-zA-Z\s]+$/.test(data.first_name)) {
         fNameInput.setAttribute('aria-invalid', 'true');
         document.querySelector('#first-name-error').classList.add('error-active');
         fNameInput.classList.add('error-active');
+
+        // document.querySelector('.error-message1').textContent = '';
+        // setTimeout(() => { 
+        //     document.querySelector('.error-message1').textContent = `This field is required`;
+        // }, 500);
     } else {
         fNameInput.toggleAttribute("aria-invalid", false);
         document.querySelector('#first-name-error').classList.remove('error-active');
         fNameInput.classList.remove('error-active');
     }
 
+
     if (!/^[a-zA-Z\s]+$/.test(data.last_name)) {
         lNameInput.setAttribute('aria-invalid', 'true');
         document.querySelector('#last-name-error').classList.add('error-active');
         lNameInput.classList.add('error-active');
+
+        // document.querySelector('.error-message2').textContent = '';
+        // setTimeout(() => { 
+        //     document.querySelector('.error-message2').textContent = `This field is required`;
+        // }, 500);
     } else {
         lNameInput.toggleAttribute("aria-invalid", false);
         document.querySelector('#last-name-error').classList.remove('error-active');
         lNameInput.classList.remove('error-active');
     }
 
+
     if (!/^\S+@\S+\.\S+$/.test(data.email)) {
         emailInput.setAttribute('aria-invalid', 'true');
         document.querySelector('#email-error').classList.add('error-active');
         emailInput.classList.add('error-active');
+
+        // document.querySelector('.error-message3').textContent = '';
+        // setTimeout(() => { 
+        //     document.querySelector('.error-message3').textContent = `Please enter a valid email address`;
+        // }, 500);
     } else {
         emailInput.toggleAttribute("aria-invalid", false);
         document.querySelector('#email-error').classList.remove('error-active');
         emailInput.classList.remove('error-active');
     }
 
+
     if (data.enquiry !== 'on') {
         document.querySelector('fieldset').setAttribute('aria-invalid', 'true');
         document.querySelector('#enquiry-error').classList.add('error-active');
+
+        // document.querySelector('.error-message4').textContent = '';
+        // setTimeout(() => { 
+        //     document.querySelector('.error-message4').textContent = `Please select a query type`;
+        // }, 500);
     } else {
         document.querySelector('fieldset').toggleAttribute("aria-invalid", false);
         document.querySelector('#enquiry-error').classList.remove('error-active');
     }
 
+
     if (data.message.trim() === '') {
         messageInput.setAttribute('aria-invalid', 'true');
         document.querySelector('#message-error').classList.add('error-active');
         messageInput.classList.add('error-active');
+
+        // document.querySelector('.error-message5').textContent = '';
+        // setTimeout(() => { 
+        //     document.querySelector('.error-message5').textContent = `This field is required`;
+        // }, 500);
     } else {
         messageInput.toggleAttribute("aria-invalid", false);
         document.querySelector('#message-error').classList.remove('error-active');
         messageInput.classList.remove('error-active');
     }
 
+
     if (data.consent !== 'on') {
         consentInput.setAttribute('aria-invalid', 'true');
         document.querySelector('#consent-error').classList.add('error-active');
+
+        // document.querySelector('.error-message6').textContent = '';
+        // setTimeout(() => { 
+        //     document.querySelector('.error-message6').textContent = `To submit this form, please consent to being contacted`;
+        // }, 500);
     } else {
         consentInput.toggleAttribute("aria-invalid", false);
         document.querySelector('#consent-error').classList.remove('error-active');
@@ -136,5 +175,6 @@ formCard.addEventListener("submit", handleSubmit);
 document.querySelectorAll('input, textarea').forEach((item) => {
     item.addEventListener('input', toggleError);
 });
+
 
 
